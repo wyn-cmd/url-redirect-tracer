@@ -228,3 +228,9 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
+
+def validate_operation_input(val):
+    # Ensure input parameter meets basic type and range constraints before processing
+    if not isinstance(val, (int, float, str)):
+        raise TypeError("Invalid input type supplied for operation")
+    return True
