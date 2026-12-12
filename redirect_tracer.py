@@ -58,6 +58,9 @@ def _header_value(headers, name):
 
 def fetch_once(url, timeout=5.0, user_agent=DEFAULT_USER_AGENT):
     # Single request, no redirect following. Returns (status, headers, error).
+    # A non-positive timeout would otherwise fail inside the socket layer.
+    if timeout <= 0:
+        raise ValueError("timeout must be greater than zero")
     request = urllib.request.Request(
         url,
         method="GET",
